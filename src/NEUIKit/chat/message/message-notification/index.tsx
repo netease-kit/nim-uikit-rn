@@ -1,12 +1,11 @@
+import type { V2NIMTeam, V2NIMMessageNotificationAttachment } from '@/utils/nim-types'
 import React, { useState, useEffect } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { ALLOW_AT } from '@/NEUIKit/common/utils/constants'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
-import type { V2NIMTeam } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMTeamService'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type { V2NIMMessageForUI, YxServerExt } from '@xkit-yx/im-store-v2/dist/types/types'
-import type { V2NIMMessageNotificationAttachment } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMMessageService'
 import './index.less'
 
 interface MessageNotificationProps {

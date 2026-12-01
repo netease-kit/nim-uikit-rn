@@ -14,7 +14,7 @@ import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { events, MSG_ID_FLAG } from '@/NEUIKit/common/utils/constants'
 import emitter from '@/NEUIKit/common/utils/eventBus'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type { V2NIMMessageForUI } from '@xkit-yx/im-store-v2/dist/types/types'
 import './index.less'
 

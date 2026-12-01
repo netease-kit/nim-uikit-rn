@@ -6,7 +6,7 @@ import Appellation from '@/NEUIKit/common/components/Appellation'
 import Icon from '@/NEUIKit/common/components/Icon'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type {
   V2NIMConversationForUI,
   V2NIMLocalConversationForUI

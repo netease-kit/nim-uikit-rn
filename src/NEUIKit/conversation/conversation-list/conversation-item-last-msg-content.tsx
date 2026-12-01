@@ -1,9 +1,9 @@
+import type { V2NIMLastMessage } from '@/utils/nim-types'
 import React, { useMemo } from 'react'
 import { observer } from 'mobx-react-lite'
 import Icon from '@/NEUIKit/common/components/Icon'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
-import type { V2NIMLastMessage } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMConversationService'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import { EMOJI_ICON_MAP_CONFIG, emojiRegExp } from '@/NEUIKit/common/utils/emoji'
 import './conversation-item-last-msg-content.less'
 

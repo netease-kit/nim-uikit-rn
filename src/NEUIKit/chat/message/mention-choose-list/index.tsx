@@ -1,13 +1,13 @@
+import type { V2NIMTeam, V2NIMTeamMember } from '@/utils/nim-types'
 import React, { useState, useEffect, useMemo } from 'react'
 import { useStateContext } from '../../../common/hooks/useStateContext'
 import { autorun } from 'mobx'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import { AT_ALL_ACCOUNT, ALLOW_AT } from '../../../common/utils/constants'
 import { useTranslation } from '../../../common/hooks/useTranslate'
 import Avatar from '../../../common/components/Avatar'
 import Icon from '../../../common/components/Icon'
 import Appellation from '../../../common/components/Appellation'
-import type { V2NIMTeam, V2NIMTeamMember } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMTeamService'
 
 import './index.less'
 

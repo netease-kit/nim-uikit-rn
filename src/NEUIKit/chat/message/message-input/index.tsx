@@ -1,3 +1,4 @@
+import type { V2NIMMessage, V2NIMTeam, V2NIMTeamChatBannedMode, V2NIMTeamMember } from '@/utils/nim-types'
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { observer } from 'mobx-react-lite'
 import Face from '@/NEUIKit/chat/message/face'
@@ -17,18 +18,12 @@ import { emojiMap } from '@/NEUIKit/common/utils/emoji'
 import { replaceEmoji } from '@/NEUIKit/common/utils'
 import { toast } from '@/NEUIKit/common/utils/toast'
 import emitter from '@/NEUIKit/common/utils/eventBus'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type {
   V2NIMMessageForUI,
   YxServerExt,
   YxAitMsg
 } from '@xkit-yx/im-store-v2/dist/types/types'
-import type { V2NIMMessage } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMMessageService'
-import type {
-  V2NIMTeam,
-  V2NIMTeamChatBannedMode,
-  V2NIMTeamMember
-} from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMTeamService'
 import './index.less'
 import BottomPopup from '@/NEUIKit/common/components/BottomPopup'
 import MentionChooseList from '../mention-choose-list'

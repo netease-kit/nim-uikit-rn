@@ -5,7 +5,7 @@ import Avatar from '@/NEUIKit/common/components/Avatar'
 import Input from '@/NEUIKit/common/components/Input'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type { V2NIMMessageForUI } from '@xkit-yx/im-store-v2/dist/types/types'
 import './index.less'
 

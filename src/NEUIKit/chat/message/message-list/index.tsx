@@ -5,7 +5,7 @@ import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { caculateTimeago } from '@/NEUIKit/common/utils/date'
 import { events } from '@/NEUIKit/common/utils/constants'
 import emitter from '@/NEUIKit/common/utils/eventBus'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 
 import MessageItem from '../message-item'
 import './index.less'

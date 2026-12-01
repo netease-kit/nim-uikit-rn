@@ -1,9 +1,9 @@
+import type { V2NIMMessageFileAttachment } from '@/utils/nim-types'
 import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { getFileType, parseFileSize } from '@xkit-yx/utils'
 import Icon from '@/NEUIKit/common/components/Icon'
 import type { V2NIMMessageForUI } from '@xkit-yx/im-store-v2/dist/types/types'
-import type { V2NIMMessageFileAttachment } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMMessageService'
 import './index.less'
 
 interface MessageFileProps {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { t } from '../../utils/i18n'
 import { observer } from 'mobx-react-lite'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import './index.less'
 

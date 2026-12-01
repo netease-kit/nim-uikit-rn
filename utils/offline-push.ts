@@ -115,17 +115,8 @@ function buildOfflinePushConfig(): OfflinePushConfig {
 }
 
 function getRNOfflinePushPlugin(): RNOfflinePushPlugin | null {
-  try {
-    const runtime = require('nim-web-sdk-ng/dist/v2/NIM_RN_SDK')
-    const plugin = runtime?.default?.V2NIMOfflinePushPlugin || runtime?.V2NIMOfflinePushPlugin
-
-    if (plugin && typeof plugin === 'object') {
-      return plugin as RNOfflinePushPlugin
-    }
-  } catch {
-    // ignore and fall back to global plugin
-  }
-
+  // 新 RN SDK 不再内置 V2NIMOfflinePushPlugin，插件统一由
+  // utils/native-offline-push-plugin.ts 注入到 globalThis
   const globalPlugin =
     (globalThis as { V2NIMOfflinePushPlugin?: RNOfflinePushPlugin }).V2NIMOfflinePushPlugin ||
     undefined

@@ -12,7 +12,7 @@ import { copyText } from '@/NEUIKit/common/utils'
 import { toast } from '@/NEUIKit/common/utils/toast'
 import { showModal } from '@/NEUIKit/common/utils/modal'
 import emitter from '@/NEUIKit/common/utils/eventBus'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type { V2NIMMessageForUI } from '@xkit-yx/im-store-v2/dist/types/types'
 import './index.less'
 

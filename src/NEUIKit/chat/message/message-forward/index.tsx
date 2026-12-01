@@ -1,3 +1,4 @@
+import type { V2NIMTeam } from '@/utils/nim-types'
 import React, { useState, useEffect } from 'react'
 import { observer } from 'mobx-react-lite'
 import BottomPopup from '@/NEUIKit/common/components/BottomPopup'
@@ -7,8 +8,7 @@ import MessageForwardModal from '@/NEUIKit/chat/message/message-forward-modal'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { toast } from '@/NEUIKit/common/utils/toast'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
-import type { V2NIMTeam } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMTeamService'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import './index.less'
 
 interface MessageForwardProps {

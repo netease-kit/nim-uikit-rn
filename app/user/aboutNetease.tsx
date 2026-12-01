@@ -1,6 +1,5 @@
 import { Image } from 'expo-image'
 import { router, Stack } from 'expo-router'
-import { version as sdkVersion } from 'nim-web-sdk-ng/package.json'
 import React from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 
@@ -8,6 +7,7 @@ import { ThemedText } from '@/components/ThemedText'
 import { useAppTranslation } from '@/hooks/useAppTranslation'
 import { useNavigationLock } from '@/hooks/useNavigationLock'
 import { UIKitPage } from '@/src/NEUIKit/rn'
+import { sdkVersion } from '@/utils/nim-sdk'
 
 import { version as uiKitVersion } from '../../package.json'
 

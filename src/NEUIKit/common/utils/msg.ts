@@ -1,4 +1,4 @@
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import { t } from './i18n'
 
 const translate = (key: string): string => {

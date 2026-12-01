@@ -1,10 +1,10 @@
+import type { V2NIMTeamMember } from '@/utils/nim-types'
 import React, { useState, useEffect, useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { toast } from '@/NEUIKit/common/utils/toast'
-import type { V2NIMTeamMember } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMTeamService'
 
 import NavBar from '@/NEUIKit/common/components/NavBar'
 import Icon from '@/NEUIKit/common/components/Icon'

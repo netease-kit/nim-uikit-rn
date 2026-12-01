@@ -2,7 +2,7 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 import Icon from '@/NEUIKit/common/components/Icon'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type {
   V2NIMConversationForUI,
   V2NIMLocalConversationForUI

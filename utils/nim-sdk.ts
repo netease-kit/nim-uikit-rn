@@ -1,21 +1,20 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
-import type { V2NIM as NIMInstance } from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK'
+import { AppState, Platform } from 'react-native'
+
 import type {
+  V2NIM as NIMInstance,
   V2NIMAIModelRoleType as NIMAIModelRoleType,
-  V2NIMAIUser as NIMAIUser
-} from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMAIService'
-import type { V2NIMConversationType as NIMConversationType } from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMConversationService'
-import type {
+  V2NIMAIUser as NIMAIUser,
+  V2NIMClientAntispamOperateType as NIMClientAntispamOperateType,
+  V2NIMCollection as NIMCollection,
+  V2NIMConversationType as NIMConversationType,
+  V2NIMCreateTeamResult as NIMCreateTeamResult,
   V2NIMFriend as NIMFriend,
   V2NIMFriendAddApplication as NIMFriendAddApplication,
   V2NIMFriendAddApplicationStatus as NIMFriendAddApplicationStatus,
-  V2NIMFriendAddMode as NIMFriendAddMode
-} from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMFriendService'
-import type { V2NIMLocalConversation as NIMLocalConversation } from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMLocalConversationService'
-import type { V2NIMKickedOfflineDetail as NIMKickedOfflineDetail } from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMLoginService'
-import type {
-  V2NIMClientAntispamOperateType as NIMClientAntispamOperateType,
-  V2NIMCollection as NIMCollection,
+  V2NIMFriendAddMode as NIMFriendAddMode,
+  V2NIMKickedOfflineDetail as NIMKickedOfflineDetail,
+  V2NIMLocalConversation as NIMLocalConversation,
   V2NIMMessage as NIMMessage,
   V2NIMMessageAIConfigParams as NIMMessageAIConfigParams,
   V2NIMMessageAttachment as NIMMessageAttachment,
@@ -33,17 +32,9 @@ import type {
   V2NIMMessageSendingState as NIMMessageSendingState,
   V2NIMMessageType as NIMMessageType,
   V2NIMMessageVideoAttachment as NIMMessageVideoAttachment,
+  V2NIMP2PMessageMuteMode as NIMP2PMessageMuteMode,
   V2NIMP2PMessageReadReceipt as NIMP2PMessageReadReceipt,
   V2NIMSendMessageParams as NIMSendMessageParams,
-  V2NIMTeamMessageReadReceipt as NIMTeamMessageReadReceipt,
-  V2NIMTeamMessageReadReceiptDetail as NIMTeamMessageReadReceiptDetail
-} from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMMessageService'
-import type {
-  V2NIMP2PMessageMuteMode as NIMP2PMessageMuteMode,
-  V2NIMTeamMessageMuteMode as NIMTeamMessageMuteMode
-} from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMSettingService'
-import type {
-  V2NIMCreateTeamResult as NIMCreateTeamResult,
   V2NIMTeam as NIMTeam,
   V2NIMTeamAgreeMode as NIMTeamAgreeMode,
   V2NIMTeamChatBannedMode as NIMTeamChatBannedMode,
@@ -51,16 +42,16 @@ import type {
   V2NIMTeamJoinMode as NIMTeamJoinMode,
   V2NIMTeamMember as NIMTeamMember,
   V2NIMTeamMemberRole as NIMTeamMemberRole,
+  V2NIMTeamMessageMuteMode as NIMTeamMessageMuteMode,
+  V2NIMTeamMessageReadReceipt as NIMTeamMessageReadReceipt,
+  V2NIMTeamMessageReadReceiptDetail as NIMTeamMessageReadReceiptDetail,
   V2NIMTeamType as NIMTeamType,
   V2NIMTeamUpdateExtensionMode as NIMTeamUpdateExtensionMode,
   V2NIMTeamUpdateInfoMode as NIMTeamUpdateInfoMode,
-  V2NIMUpdateTeamInfoParams as NIMUpdateTeamInfoParams
-} from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMTeamService'
-import type {
+  V2NIMUpdateTeamInfoParams as NIMUpdateTeamInfoParams,
   V2NIMUser as NIMUser,
   V2NIMUserUpdateParams as NIMUserUpdateParams
-} from 'nim-web-sdk-ng/dist/v2/NIM_RN_SDK/V2NIMUserService'
-import { AppState, Platform } from 'react-native'
+} from '@/utils/nim-types'
 
 import { installNativeCameraCaptureAppStateGuard } from './native-capture-state'
 
@@ -134,10 +125,7 @@ function loadRuntimeModule(): NIMRuntimeModule | null {
     installNativeCameraCaptureAppStateGuard(AppState)
   }
 
-  runtimeModule =
-    typeof document !== 'undefined'
-      ? require('nim-web-sdk-ng/dist/v2/NIM_BROWSER_SDK')
-      : require('nim-web-sdk-ng/dist/v2/NIM_RN_SDK')
+  runtimeModule = require('@yxim/nim-rn-sdk-ng')
   runtimeModuleLoaded = true
 
   return runtimeModule
@@ -148,6 +136,8 @@ const NIM = runtime?.default ?? null
 const V2NIMConst = runtime?.V2NIMConst ?? {}
 
 export default NIM
+export const sdkVersion: string =
+  (NIM as { sdkVersionFormat?: string } | null)?.sdkVersionFormat ?? ''
 export { V2NIMConst }
 
 export const V2NIMClientAntispamOperateType = (V2NIMConst as any).V2NIMClientAntispamOperateType

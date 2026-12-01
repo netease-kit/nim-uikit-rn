@@ -3555,7 +3555,7 @@ class MessageStore {
     return JSON.stringify({
       version: 1,
       terminal: 'rn',
-      sdk_version: 'nim-web-sdk-ng',
+      sdk_version: '@yxim/nim-rn-sdk-ng',
       app_version: '10.0.0-beta',
       message_count: messageCount
     })

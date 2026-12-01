@@ -7,7 +7,7 @@ import { HISTORY_LIMIT, events } from '@/NEUIKit/common/utils/constants'
 import { showModal } from '@/NEUIKit/common/utils/modal'
 import { showToast } from '@/NEUIKit/common/utils/toast'
 import { neUiKitRouterPath } from '@/NEUIKit/common/utils/uikitRouter'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import emitter from '@/NEUIKit/common/utils/eventBus'
 
 import NetworkAlert from '@/NEUIKit/common/components/NetworkAlert'

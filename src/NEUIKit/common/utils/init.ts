@@ -1,7 +1,7 @@
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import type { V2NIMMessage } from '@/utils/nim-types'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import RootStore from '@xkit-yx/im-store-v2'
-import V2NIM from 'nim-web-sdk-ng/dist/v2/NIM_BROWSER_SDK'
-import type { V2NIMMessage } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMMessageService'
+import NIM from '@yxim/nim-rn-sdk-ng'
 import type { LocalOptions } from '@xkit-yx/im-store-v2/dist/types/types'
 
 export const defaultLocalOptions: LocalOptions = {
@@ -18,7 +18,7 @@ export const defaultLocalOptions: LocalOptions = {
 export const init = () => {
   // 是否开启云端会话，实际根据您的业务调整
   const enableV2CloudConversation = localStorage.getItem('enableV2CloudConversation') === 'on'
-  const nim = V2NIM.getInstance(
+  const nim = NIM.getInstance(
     {
       appkey: '',
       needReconnect: true,

@@ -1,3 +1,4 @@
+import type { V2NIMTeam } from '@/utils/nim-types'
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { observer } from 'mobx-react-lite'
@@ -7,7 +8,6 @@ import Avatar from '@/NEUIKit/common/components/Avatar'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { neUiKitRouterPath } from '@/NEUIKit/common/utils/uikitRouter'
-import { V2NIMTeam } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMTeamService'
 import './index.less'
 
 /**

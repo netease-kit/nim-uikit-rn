@@ -10,7 +10,7 @@ import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { neUiKitRouterPath } from '@/NEUIKit/common/utils/uikitRouter'
 import { toast } from '@/NEUIKit/common/utils/toast'
 import { modal } from '@/NEUIKit/common/utils/modal'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import './index.less'
 
 /**

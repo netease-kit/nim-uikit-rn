@@ -8,7 +8,7 @@ import PreviewImage from '@/NEUIKit/common/components/PreviewImage'
 import { useTranslation } from '@/NEUIKit/common/hooks/useTranslate'
 import { useStateContext } from '@/NEUIKit/common/hooks/useStateContext'
 import { REPLY_MSG_TYPE_MAP } from '@/NEUIKit/common/utils/constants'
-import { V2NIMConst } from 'nim-web-sdk-ng/dist/esm/nim'
+import { V2NIMConst } from '@yxim/nim-rn-sdk-ng'
 import type { V2NIMMessageForUI } from '@xkit-yx/im-store-v2/dist/types/types'
 import './index.less'
 

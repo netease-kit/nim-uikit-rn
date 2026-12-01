@@ -1,8 +1,7 @@
 import RootStore from '@xkit-yx/im-store-v2'
 import { LocalOptions } from '@xkit-yx/im-store-v2/dist/types/types'
 import { observer } from 'mobx-react'
-import { NIM } from 'nim-web-sdk-ng/dist/esm/nim'
-import sdkPkg from 'nim-web-sdk-ng/package.json'
+import NIM from '@yxim/nim-rn-sdk-ng'
 import React, { createContext, FC, memo, ReactNode, useCallback, useEffect, useMemo } from 'react'
 
 import zh from '../locales/zh'
@@ -72,7 +71,7 @@ export const Provider: FC<ProviderProps> = memo(function Main({
     nim,
     store: rootStore,
     localOptions: finalLocalOptions,
-    sdkVersion: sdkPkg.version
+    sdkVersion: NIM.sdkVersionFormat
   }
 
   useEffect(() => {

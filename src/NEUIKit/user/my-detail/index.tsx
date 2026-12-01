@@ -1,3 +1,4 @@
+import type { V2NIMUser } from '@/utils/nim-types'
 import React, { useRef, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { observer } from 'mobx-react-lite'
@@ -10,7 +11,6 @@ import { neUiKitRouterPath } from '@/NEUIKit/common/utils/uikitRouter'
 import { copyText } from '@/NEUIKit/common/utils'
 import { toast } from '@/NEUIKit/common/utils/toast'
 import { loading } from '@/NEUIKit/common/utils/loading'
-import { V2NIMUser } from 'nim-web-sdk-ng/dist/esm/nim/src/V2NIMUserService'
 import './index.less'
 
 /**

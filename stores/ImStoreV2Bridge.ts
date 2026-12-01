@@ -464,6 +464,19 @@ class ImStoreV2Bridge {
       __im2OriginalGetOptions__?: () => Record<string, unknown>
       V2NIMSubscriptionService?: unknown
       on?: (eventName: 'pushEvents', handler: (events: RNPushEvent[]) => void) => void
+      // 旧版 `nim.event` 在 10.11.x 已被移除，订阅能力统一收敛到 V2NIMSubscriptionService。
+      // 该 event 分支属于历史兼容层：新 SDK 的 V2NIMSubscriptionService 自带
+      // subscribeUserStatus / on / off，patch 不会生效，因此运行时不可达。
+      event?: {
+        subscribeEvent?: (options: {
+          type: number
+          accounts: string[]
+          subscribeTime?: number
+          sync?: boolean
+        }) => Promise<any>
+        unSubscribeEvents?: (options: { type: number; accounts: string[] }) => Promise<any>
+        querySubscribeEvents?: (options: { type: number; accounts?: string[] }) => Promise<any>
+      }
     }
 
     const subscriptionService = (patchedNIM.V2NIMSubscriptionService ?? {}) as unknown as Record<

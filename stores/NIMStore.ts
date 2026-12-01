@@ -1,7 +1,8 @@
+import NetInfo from '@react-native-community/netinfo'
 import { makeAutoObservable, runInAction } from 'mobx'
 
-import { installNativeCameraCaptureSettingServiceGuard } from '@/utils/native-capture-state'
 import { getDisplayErrorMessage } from '@/utils/error-message'
+import { installNativeCameraCaptureSettingServiceGuard } from '@/utils/native-capture-state'
 import { setFallbackNetworkAvailableChecker } from '@/utils/network'
 import NIM, {
   isIgnorableNIMLog,
@@ -108,6 +109,12 @@ class NIMStore {
     console.log('[nimStore] createNIMInstance', {
       cloudConversationEnabled
     })
+
+    // 新 RN SDK 需要显式注入网络状态插件，SDK 才能感知网络切换；
+    // 用可选调用兼容尚未声明 registerPlugin 的 d.ts 版本
+    ;(
+      nimRuntime as typeof nimRuntime & { registerPlugin?: (plugin: unknown, name: string) => void }
+    ).registerPlugin?.(NetInfo, 'netinfo')
 
     const nimInstance: V2NIM = nimRuntime.getInstance(
       {
